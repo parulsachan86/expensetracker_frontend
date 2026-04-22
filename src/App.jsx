@@ -14,7 +14,7 @@ function App() {
   const [selectedCategory, setSelectedCategory] = useState('')
   const [sortOrder, setSortOrder] = useState('desc');
 
-  const loadData = async (category = '') => {
+  const loadData = async (category = '', sort = 'desc') => {
     setLoading(true)
     setError('')
 
@@ -30,7 +30,7 @@ function App() {
 
   useEffect(() => {
     loadData(selectedCategory)
-  }, [selectedCategory])
+  }, [selectedCategory, sortOrder])
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -77,7 +77,24 @@ function App() {
               <option key={cat} value={cat}>{cat}</option>
             ))}
           </select>
+          {/*Added Date Sort Filter */}
+          <div>
+            <label htmlFor="date-sort" className="block text-sm font-medium text-gray-700 mb-2 mt-2">
+              Sort by Date
+            </label>
+            <select
+              id="date-sort"
+              value={sortOrder}
+              onChange={(e) => setSortOrder(e.target.value)}
+              className="border p-2 rounded w-full"
+            >
+              <option value="desc">Newest First</option>
+              <option value="asc">Oldest First</option>
+            </select>
+          </div>
         </div>
+
+       
 
         {loading ? (
           <div className="rounded-lg bg-white p-6 text-center text-gray-600 shadow-md">Loading expenses...</div>
